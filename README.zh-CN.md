@@ -1,101 +1,125 @@
-# AirBoat 表情库
-
-为奇幻飞天伙伴设计的多彩眼神与动效。查看动作节拍、对照新旧素材，在无限画布上整理每一种回应。
+# Face Expression · 参数化表情工作台
 
 [English](README.md) · **简体中文**
 
-![AirBoat 表情总览](output/imagegen/airboat-expression-study-20261120/reference-sheet.png)
+面向灵动 AI 伙伴的表情设计工作流，以及两套适配屏幕的实现：**Mosaico 的方圆怪趣 Square Pop** 与 **DeskBot 的微动作表情**。
 
-## 开始浏览
+![Mosaico 方圆怪趣与 DeskBot 微动作表情](docs/images/expression-editions.png)
 
-- [方圆怪趣全套](docs/product/expression-square-review.html)：21 份表演素材覆盖 AirBoat 原有29个语义入口，均使用已确认的软方对称待机；完整进入、表演和回归，支持半速及[本地接入](docs/product/expression-square-pop.zh-CN.md)。
-- [表情动效库](output/imagegen/airboat-expression-study-20261120/gallery.html)：原版动画、参考图与新 GIF 并排看。
-- [表情工作台](docs/product/expression-workbench.html)：平移、缩放、播放、镜像、追踪触发链路并导出替换清单。
-- [完整动画对比](docs/product/expression-workbench.html?compare=happy)：原版与新交付 EAF 并排播放，标出进入、完整表演和收尾，支持暂停与拖帧。
-- [480 高清对比](docs/product/expression-workbench.html?quality=happy)：原尺寸轮廓、双眼独立时序与分层过渡；[格式与占用结果](docs/product/layered-expressions.zh-CN.md)。
-- [微动作全库](docs/product/expression-contour-review.html)：29 个语义共用绿色待机；可半速对比动作，按节拍跳转。[本地接入卡](docs/product/expression-micro-motion.zh-CN.md)。
-- [表情过渡实验室](docs/product/expression-transition-studio.html)：预演共同绿色起始帧、情绪进入、循环表演和自然回归。
-- [聆听条融合预览](docs/product/listen-overlay-preview.html)：对比旧黑底与透明波形，并预览 360 / 480 屏幕。
-- [动作关键帧](output/imagegen/airboat-expression-study-20261120/motion-frames.png)：查看预动、视线、回弹与回稳。
-- [素材清单](output/imagegen/airboat-expression-study-20261120/manifest.json)：查看模型、输入、提示词与生成记录。
-- [可复用方法与步骤](docs/reusable-methods.zh-CN.md)：成功案例、修补方法、验证命令、两项目交接及项目内技能入口。
+## 项目愿景
 
-旧聆听素材是 100×46 的灰度动画，黑色背景原本也会被绘制。新的[透明聆听条预览](docs/product/listen-overlay-preview.html)与[本地接入说明](integrations/listen-overlay/README.zh-CN.md)展示了在 RGB565 合成阶段去掉黑底、保留波形的做法。
+伙伴的生命感，藏在它看你、停顿和回应的方式里：瞳孔先看，眼形随后跟上；开心落下后再轻弹一下；疲惫时眼皮下沉、轻颤，再费力抬起。
 
-Square Pop AirBoat 整合包为 480×480、21 份独立动画、29 个语义入口，含已确认的对称软方待机与19帧进入/回归。大笑复用开心、哭泣复用难过、好奇歪头/插入动画复用俏皮、好吃/吃东西复用搞怪；困倦与疲惫仍保留独立语义入口，共用疲惫动画。
+本项目把这些细节整理成可复用的制作技能，让角色设计、屏幕形态、语义事件和完整表演形成一条清晰链路。Mosaico 与 DeskBot 是这套方法的两个落地实例。
 
-<table>
-<tr><td align="center"><img src="output/imagegen/airboat-expression-study-20261120/preview/happy.gif" width="180" alt="开心"><br>开心 · 回弹</td><td align="center"><img src="output/imagegen/airboat-expression-study-20261120/preview/confused.gif" width="180" alt="晕乎乎"><br>晕乎乎 · 余震</td><td align="center"><img src="output/imagegen/airboat-expression-study-20261120/preview/look_around.gif" width="180" alt="张望"><br>张望 · 瞳孔先动</td></tr>
-</table>
+## 从硬件条件出发
 
-## 当前内容
+| | AirBoat / Mosaico | DeskBot |
+| --- | --- | --- |
+| 硬件平台 | ESP32-S31 / Mosaico | ESP32-S3 主机 + C61 底座 |
+| 屏幕 | 圆角矩形屏 | 360×360 圆屏 |
+| 造型方向 | 软方轮廓、弹性形变、鲜明色块 | 弧线眼形、连续瞳孔、错拍与大小眼 |
+| 美术母版 | 480×480 完整双眼 | 480×480 完整双眼，适配圆形视窗 |
+| 落地版本 | **Square Pop 方圆怪趣**，最新一版 | **微动作表情**，前一版 |
+| 接入链路 | 回应时间轴 → AFM 合成 → GSP | 小智情绪/状态 → AFM 显示适配 → Emote/GFX |
+| 身体联动 | 回应事件协调表情、语音与飞艇动作 | 保留情绪事件到 C61 底座的动作映射 |
 
-| 内容 | 数量与用途 |
+两套实现共用绿色待机锚点、完整表演和眼睑/瞳孔/装饰的独立节拍，分别根据屏幕与交互场景组织造型和资源映射。
+
+## 两套可复用技能
+
+| 技能 | 制作重点 |
 | --- | --- |
-| 新表情研究 | 29 张参考图、29 个原生 GIF，覆盖 28 个固件语义与聆听合成 |
-| 动效修整版 | 29 个按 25 fps 采样的循环 GIF，统一背景，分别处理眼白和瞳孔 |
-| 过渡交付 | 29 份评审 EAF；固件适配使用 28 个 EAF 文件映射 29 个语义，待机与中性共用 |
-| 高清分层候选 | 480×480、29 语义，背景／过渡按图层绘制，精确匹配的镜像精灵可共用；含目录 1.99 MiB |
-| 原版表情库 | 18 份 EAF 资源及解码预览 |
-| 当前固件小样 | AirBoat 1.29.0 使用的三份试换 EAF |
-| 原画素材包 | 九份 480×480 GIF、EAF 和转换记录 |
+| [AirBoat / Mosaico 表情工作流](skills/airboat-expression-workflow/SKILL.md) | Square Pop 美术、480 px AFM 打包、语义共享、GSP 合成与设备验收 |
+| [DeskBot 表情工作流](skills/deskbot-expression-workflow/SKILL.md) | 微动作表情、圆屏构图、小智语义、AFM/EAF 显示适配与 C61 联动 |
 
-美术语言是大眼白、黑瞳孔与鲜明的色块。动作强调先停一下再动、挤压拉伸、小幅回弹、逐渐衰减的余震，以及瞳孔与眼形错开启动和停止。
+技能覆盖源稿选择、动作修补、资源生成、动态评审和固件接入。共通方法包括同帧对照、逐眼瞳孔裁切、精确素材复用与透明聆听条合成。
 
-## 使用工作台
+```mermaid
+flowchart LR
+    V[灵动伙伴的体验愿景] --> H[屏幕形态与硬件条件]
+    H --> M[角色造型与动作规则]
+    M --> A[AirBoat / Mosaico 技能]
+    M --> D[DeskBot 技能]
+    A --> S[Square Pop 方圆怪趣]
+    D --> C[微动作表情]
+    S --> R[动态评审与设备接入]
+    C --> R
+```
 
-克隆或下载仓库，用浏览器打开 **docs/product/expression-workbench.html** 即可离线使用。
+## 实例 01 · Mosaico / 方圆怪趣
 
-1. 拖动画布空白处平移，用滚轮或视图按钮缩放。
-2. 点一个语义节点，查看它从哪里触发、经过什么编排、使用哪份动画。
-3. 播放、暂停、拖动进度条并切换镜像；默认按设备实际布局显示。
-4. 在原版、早期小样、240 完整 EAF 和 480 高清候选之间切换。
-5. 选新素材，指定单个语义或共用组，最后导出 JSON 替换清单。
+最新一版面向 Mosaico，加入软方眼与矩形元素。安静时保持对称，表演时呈现夸张形变、错拍装饰与弹性回摆，最后回到共同的绿色待机。
 
-![表情工作台](docs/images/workbench.png)
+![方圆怪趣：开心、张望与疲惫](docs/images/square-motion.gif)
 
-## 文件与工具
+**21 段表演 · 29 个语义入口 · 480×480 · 25 fps · 5.08 MiB**，容量为 AFM 与 manifest 合计。进入和回归各含 19 帧编排关键帧。
 
-| 路径 | 内容 |
+素材共享，语义事件分别保留：
+
+| 共用表演 | 语义入口 |
 | --- | --- |
-| [docs/product/](docs/product/) | 离线画布、EAF 解码器与内嵌动画数据 |
-| [output/imagegen/airboat-expression-study-20261120/](output/imagegen/airboat-expression-study-20261120/) | 参考图、原生 GIF、修整版、提示词与调用参数 |
-| [assets/native/](assets/native/) | 原版与试换 EAF 目录 |
-| [assets/optimized/](assets/optimized/) | 高清分层候选、来源与哈希目录 |
-| [mosaico-eaf-480/](mosaico-eaf-480/) | 九种原画素材包 |
-| [scripts/](scripts/) | 目录生成、生图、动作处理与评审脚本 |
-| [docs/production.zh-CN.md](docs/production.zh-CN.md) | 制作规格、节拍、接入流程与复用方法 |
+| 待机 | `idle`、`neutral` |
+| 开心 | `happy`、`laughing` |
+| 难过 | `sad`、`crying` |
+| 俏皮 | `silly`、`question`、`insert` |
+| 搞怪 | `funny`、`delicious`、`eat` |
+| 疲惫 | `tried`、`sleepy` |
 
-使用 Python 重建并检查离线目录：
+[动态对比](docs/product/expression-square-review.html) · [节点链路](docs/product/expression-workbench.html?square=funny) · [接入映射](docs/product/expression-square-pop.zh-CN.md) · [配对资源](assets/square-pop/)
 
-~~~sh
-python scripts/build-expression-workbench.py
-python scripts/build-expression-workbench.py --check
-~~~
+## 实例 02 · DeskBot / 微动作表情
 
-安装图像处理依赖并核对素材：
+前一版作为 DeskBot 的适配基础，保留弧线眼形与原动作性格：好奇歪头、大小眼交换、递减余震，以及夸张的下沉和费力抬眼。完整双眼画面等比适配圆屏，兼顾圆周边缘、字幕和聆听提示的位置。
 
-~~~sh
+![圆形视窗中的微动作：开心、张望与疲惫](docs/images/contour-motion.gif)
+
+**27 段表演 · 29 个兼容语义 · 480×480 母版 · 25 fps · 1.80 MiB**，容量为 AFM 与 manifest 合计。进入和回归各 9 帧。困倦、疲惫事件共用「疲惫」表演，表情菜单显示一个「疲惫」。
+
+`SetEmotion` / `SetStatus` 连接当前显示适配层；原有情绪事件协调 C61 底座，动画帧推进只更新画面。旧灰度聆听动画通过覆盖率遮罩叠加在当前表情上。
+
+[完整动画](docs/product/expression-contour-review.html#thinking) · [节点链路](docs/product/expression-workbench.html?micro=thinking) · [DeskBot 适配说明](docs/device-integration-deskbot.md) · [配对资源](assets/contour-review/)
+
+## 技术链路
+
+```mermaid
+flowchart LR
+    S[源画与动作谱] --> L[眼白 / 瞳孔 / 装饰拆层]
+    L --> P[AFM1 + manifest]
+    P --> W[Canvas 工作台]
+    P --> T[语义查找与播放时间轴]
+    T --> C[RGB565 合成]
+    C --> M[Mosaico GSP]
+    C --> D[DeskBot 显示适配]
+    E[回应事件] --> T
+    E --> B[语音与身体编排]
+```
+
+- **资源：** 局部精灵、4-bit 覆盖率、RLE 压缩与精确镜像复用；manifest 记录哈希、绘制矩形、时序和语义别名。
+- **参数：** 图层矩形、瞳孔位置、镜像标记、背景颜色与关键帧时间描述每段表演，语义别名连接交互事件与共用动画。
+- **播放：** 共享待机 → 进入 → 完整表演 → 回归；持续播放与中途切换按当前语义时间轴推进。
+- **合成：** 背景 → 装饰 → 眼白 → 裁切瞳孔 → 字幕与聆听提示。
+- **评审：** 工作台直接解码交付资源，支持原速、半速、逐帧、镜像和来源对照。
+
+![交互式表情节点工作台](docs/images/expression-workbench.png)
+
+克隆仓库后，本地打开 `docs/product/expression-workbench.html`。选择语义节点、追踪回应链路、播放或拖帧、比较版本，并导出替换清单。评审页面内含播放数据，可离线使用。
+
+## 制作与验证
+
+具体制作命令由对应技能提供。选择目标版本，保持 AFM 与 manifest 配对使用。
+
+```sh
 python -m pip install -r requirements.txt
-python scripts/review-expression-imagegen.py
-~~~
+python skills/airboat-expression-workflow/scripts/inspect_pack.py --pack-directory assets/square-pop
+python skills/airboat-expression-workflow/scripts/inspect_pack.py --pack-directory assets/contour-review
+python tests/validate_release.py
+```
 
-## 模型与制作流程
+[GitHub Actions](https://github.com/404-NOT-FOUND-ERROR/Face_Expression_Parametric_Workbench/actions) 覆盖资源、像素、过渡、聆听条与浏览器检查。[制作记录](output/imagegen/) 保留源图、GIF、提示词及调用参数；[AFM 规范](docs/product/layered-expressions.zh-CN.md) 说明编码格式与合成契约。
 
-静态图通过官方 ImageGen CLI 使用 **gpt-image-2.5-sunburst**；原生 GIF 通过官方 Images API 使用 **gpt-image-2.6-sunburst**。每项原生动画为 480×480、16 帧。修整版保留生成的动作，统一背景、分别插值眼白与瞳孔，并处理循环接缝。
+## 项目与来源
 
-生图脚本通过参数接收本地凭据文件、代理地址和 ImageGen CLI 路径，详见[制作流程](docs/production.zh-CN.md)。原工作台保留 AirBoat 1.29.0 的映射及当时实测的分区预算；表情过渡单独记录接入候选与验证结果。
+[UNION 飞艇](https://github.com/404-NOT-FOUND-ERROR/ESP-UNION-Airship) · [DeskBot Hardware](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware)
 
-## 表情衔接
-
-转场采用统一绿色待机基准、独立情绪进入/回归片段和可循环表演段。详细规范与本地预演见[表情过渡说明](docs/product/transition-spec.zh-CN.md)。
-
-![开心后自然回到绿色待机](output/imagegen/airboat-expression-study-20261120/transitions/demos/happy-return.gif)
-
-连续回应顺着当前眼神转向下一个情绪。可查看[聆听 → 思考 → 开心](output/imagegen/airboat-expression-study-20261120/transitions/demos/listen-think-happy.gif)和[开心 → 惊喜](output/imagegen/airboat-expression-study-20261120/transitions/demos/happy-surprised.gif)。29 份评审 EAF 附进入／循环／退出帧范围。
-
-AirBoat **1.32.0 接入候选**已准备在配套固件工作目录。电脑检查覆盖 841 组语义切换、途中改选、取消、时钟回绕、原播放器，以及评审 EAF 的全部 1,365 帧；桌面和手机浏览器检查、固定 SDK 的 S31 候选构建均通过。主应用为 11,951,904 B，应用分区余 1,614,048 B；离线更新包与构建镜像哈希一致。后续由主开发合入当前工作分支，再做原生界面、S31 内存与帧耗时、相机/语音共存和实机验收。详见[固件交接说明](docs/device-integration.zh-CN.md)。
-
-## 来源与许可
-
-[MIT 许可证](LICENSE)。原 EAF 素材保留[上游 MIT 说明](assets/native/LICENSE.assets)、源版本与文件校验值。工作台和表情研究来自 [ESP Airship based on Mosaico](https://github.com/404-NOT-FOUND-ERROR/ESP-Airship-based-on-Mosaico) 项目。
+[MIT 许可证](LICENSE)。Espressif 原 EAF 资源保留[上游许可](assets/native/LICENSE.assets)、源版本与文件哈希。

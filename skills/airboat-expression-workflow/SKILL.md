@@ -1,11 +1,11 @@
 ---
 name: airboat-expression-workflow
-description: 制作、修补和交接 ESP AirBoat / Mosaico 的表情库，围绕 480 方形 AFM、绿色待机锚点、分层微动作和 GSP 显示链路进行离线预览与验证。用于 AirBoat 表情工作，不适用于 DeskBot 的 EAF / 圆屏资源链路。
+description: 制作、修补和交接 ESP AirBoat / Mosaico 的表情库，根据圆角矩形屏组织 Square Pop 造型、480 方形 AFM、绿色待机锚点、分层微动作与 GSP 显示接入。DeskBot 圆屏适配使用独立技能。
 ---
 
 # AirBoat / Mosaico 表情工作流
 
-本技能只负责 AirBoat 表情资源及其 Mosaico 接入。DeskBot 使用独立的 EAF、圆屏布局、语义映射和发布锁流程，应调用 `$deskbot-expression-workflow`。
+本技能负责 AirBoat 表情资源及其 Mosaico 接入。DeskBot 使用前一版微动作 AFM 母库及独立圆屏适配流程，由 `$deskbot-expression-workflow` 处理。
 
 表情库工程根目录为 `D:\502 Bad Gateway\Codex Project\ESP AirBoat\expression-library`。使用本机技能副本时，所有工程内资源路径都相对此目录解析；需要参考细节时，优先打开该工程内本技能目录中的对应 `references/` 文件。
 
@@ -20,6 +20,7 @@ description: 制作、修补和交接 ESP AirBoat / Mosaico 的表情库，围�
 
 ## AirBoat 固定约定
 
+- 从体验愿景与硬件条件出发：Mosaico 的圆角矩形屏采用软方对称待机；Square Pop 在情绪演绎中加入矩形元素、夸张形变与独立错拍，保留完整表演的生命感。
 - 母版为 480×480 全脸。当前生产资源使用 AFM1；按当前 manifest 区分主体表演、进入与收尾，不把过渡片段误当成完整表情。
 - 默认表情和待机采用用户确认的对称软方眼与绿色底色。完整双眼素材自带左右布局和时差；只对原版窄单眼素材按布局镜像配对。
 - 首尾锚点保持一致，微动作各有节拍：开心的轻重回弹、晕眩的递减余震、张望时瞳孔先动、疲惫的沉降和费力抬眼。修瑕疵先保留原造型、幅度、时长和节奏；只有用户明确要求重设计时才改动作。

@@ -1,0 +1,40 @@
+{
+  "source": "AFM-backed browser player",
+  "fps": 25,
+  "packs": [
+    {
+      "directory": "assets/square-pop",
+      "binary_sha256": "1b835f35bd1cb71d08590f3027fba25d2892a8ec5bb7f56a5145e3be16ea359b",
+      "performances": 21,
+      "semantics": 29
+    },
+    {
+      "directory": "assets/contour-review",
+      "binary_sha256": "f97deb06407f1549c142e81da1455a9380c9649f7fda74eff31ac21ea565aa7e",
+      "performances": 27,
+      "semantics": 29
+    }
+  ],
+  "files": [
+    {
+      "file": "expression-editions.png",
+      "bytes": 107201,
+      "sha256": "2d1e8b902e3b32ba3d67bdd9ac4acd51751688180a1bf6283ab8a6d5e07ef158"
+    },
+    {
+      "file": "square-motion.gif",
+      "bytes": 691758,
+      "sha256": "6e7ee277630edceebec05a2478d4ace04a59ff95a7ed659ddab587cc7befb44f"
+    },
+    {
+      "file": "contour-motion.gif",
+      "bytes": 895208,
+      "sha256": "ed5ff843f3163764b36a86d3489a1fa4d0378724ce3b46a9b9eca14d073757e0"
+    },
+    {
+      "file": "expression-workbench.png",
+      "bytes": 167484,
+      "sha256": "6de849370ef5a2d06e0e6a899cb158b0e6ba7eae0756c6e04c00bfd1e7ba19c5"
+    }
+  ]
+}

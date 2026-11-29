@@ -1,100 +1,125 @@
-# AirBoat Face Expression
-
-Colorful animated eyes for a playful floating companion. Explore expressive timing, compare animation styles, and map every response on an interactive canvas.
+# Face Expression · Parametric Workbench
 
 **English** · [简体中文](README.zh-CN.md)
 
-![AirBoat expression collection](output/imagegen/airboat-expression-study-20261120/reference-sheet.png)
+An expression design workflow for playful AI companions, with two screen-specific implementations: **Square Pop for Mosaico** and **Micro-motion for DeskBot**.
 
-## Explore
+![Mosaico Square Pop and DeskBot Micro-motion](docs/images/expression-editions.png)
 
-- [Square Pop collection](docs/product/expression-square-review.html): 21 shared performances preserve 29 AirBoat semantics around the approved symmetric soft-square idle; full entry, performance, return, half-speed playback and [integration map](docs/product/expression-square-pop.zh-CN.md).
-- [Animated gallery](output/imagegen/airboat-expression-study-20261120/gallery.html): original animation, reference art, and new GIFs side by side.
-- [Expression workbench](docs/product/expression-workbench.html): pan, zoom, play, mirror, trace triggers, and export replacement drafts.
-- [Full clip comparison](docs/product/expression-workbench.html?compare=happy): original and delivered EAF animations side by side, with entry, complete performance, and return markers.
-- [480 px quality comparison](docs/product/expression-workbench.html?quality=happy): native-size layered motion, independent eyes and procedural transitions; [format and measurements](docs/product/layered-expressions.en.md).
-- [Micro-motion library](docs/product/expression-contour-review.html): all 29 expressions, with a shared green idle pose, individual timing, half-speed playback, and beat markers.
-- [Expression transition studio](docs/product/expression-transition-studio.html): preview the shared green anchor, emotion entry, loop, and return.
-- [Listening overlay preview](docs/product/listen-overlay-preview.html): compare the original black matte with the transparent waveform on both 360 and 480 displays.
-- [Motion keyframes](output/imagegen/airboat-expression-study-20261120/motion-frames.png): anticipation, gaze shifts, rebounds, and settling.
-- [Asset manifest](output/imagegen/airboat-expression-study-20261120/manifest.json): models, inputs, prompts, and generation records.
-- [Reusable workflow](docs/reusable-methods.zh-CN.md): production methods, repair cases, validation commands, local handoffs, and the project skill.
+## Vision
 
-<table>
-<tr><td align="center"><img src="output/imagegen/airboat-expression-study-20261120/preview/happy.gif" width="180" alt="Happy"><br>Happy · rebound</td><td align="center"><img src="output/imagegen/airboat-expression-study-20261120/preview/confused.gif" width="180" alt="Dizzy"><br>Dizzy · settling</td><td align="center"><img src="output/imagegen/airboat-expression-study-20261120/preview/look_around.gif" width="180" alt="Looking around"><br>Curious · gaze first</td></tr>
-</table>
+A companion feels alive through the way it looks, pauses and responds. Pupils glance before the eyes follow; joy lands with a second, softer bounce; tired eyelids sink, tremble and struggle to rise.
 
-## The collection
+This project turns those details into reusable production skills. Each implementation connects character design, screen geometry, semantic events and complete animation sequences. Mosaico and DeskBot are the two working examples of this approach.
 
-| Collection | Contents |
+## Start with the hardware
+
+| | AirBoat / Mosaico | DeskBot |
+| --- | --- | --- |
+| Hardware | ESP32-S31 / Mosaico | ESP32-S3 main unit + C61 base |
+| Display | Rounded rectangular screen | 360×360 circular screen |
+| Visual approach | Soft rectangles, elastic deformation, bold color | Curved silhouettes, flowing pupils, expressive asymmetry |
+| Artwork | 480×480 full-face master | 480×480 full-face master, fitted to the circular viewport |
+| Implementation | **Square Pop**, the latest edition | **Micro-motion**, the preceding edition |
+| Integration | Response timeline → AFM compositor → GSP | Xiaozhi emotion/status → AFM display adapter → Emote/GFX |
+| Body interaction | Response events coordinate face, voice and airship motion | Existing emotion events retain C61 base actions |
+
+Both editions share a green idle anchor, complete performances and independent timing for eyelids, pupils and accents. Their shape language and resource mappings follow their respective screens and interactions.
+
+## Two reusable skills
+
+| Skill | Production focus |
 | --- | --- |
-| New expression studies | 29 reference images and 29 native animated GIFs, covering 28 firmware semantics plus listening |
-| Refined motion previews | 29 looping GIFs sampled at 25 fps, with fixed backgrounds and separate eye/pupil interpolation |
-| Transition delivery | 29 review EAF candidates; the firmware adapter uses 28 EAF files for 29 semantics, sharing idle and neutral |
-| Native layered candidate | 480×480, 29 semantics, procedural backgrounds/transitions and exact reflected-sprite sharing; 1.99 MiB including catalog |
-| Square Pop | 480×480, 21 shared performances, the approved symmetric soft-square idle, authored entry/return and 29 compatible AirBoat semantics; 5.08 MiB including catalog |
-| Original library | 18 EAF assets and their decoded previews |
-| Current firmware trials | Three EAF animations used in the AirBoat 1.29.0 baseline |
-| Original artwork pack | Nine 480 × 480 source GIFs, EAF files, and conversion metadata |
+| [AirBoat / Mosaico expression workflow](skills/airboat-expression-workflow/SKILL.md) | Square Pop artwork, 480 px AFM packaging, semantic sharing, GSP composition and device review |
+| [DeskBot expression workflow](skills/deskbot-expression-workflow/SKILL.md) | Micro-motion adaptation, circular framing, Xiaozhi semantics, AFM/EAF display integration and C61 coordination |
 
-The visual language pairs large white eyes and black pupils with vivid color fields. Motion uses deliberate pauses, fast eye movements, squash and stretch, smaller secondary rebounds, and pupils that lead or trail the eye shapes.
+Each skill covers source selection, motion repair, package generation, interactive review and integration. Shared methods include frame-aligned comparisons, pupil clipping, exact sprite reuse and transparent listening overlays.
 
-## Use the workbench
+```mermaid
+flowchart LR
+    V[Playful companion] --> H[Screen geometry and hardware]
+    H --> M[Character and motion rules]
+    M --> A[AirBoat / Mosaico skill]
+    M --> D[DeskBot skill]
+    A --> S[Square Pop]
+    D --> C[Micro-motion]
+    S --> R[Interactive review and device integration]
+    C --> R
+```
 
-Clone or download the repository, then open **docs/product/expression-workbench.html** in a browser. It runs offline.
+## Implementation 01 · Mosaico / Square Pop
 
-1. Drag empty canvas space to pan; use the wheel or view controls to zoom.
-2. Select a semantic node to trace its trigger, response, and animation.
-3. Play, pause, scrub frames, or compare mirror modes. The default matches the device layout.
-4. Switch between original, early trials, complete 240 px EAFs and the native 480 px layered candidate.
-5. Choose candidate artwork, select one semantic or a shared group, and export the replacement JSON.
+The latest edition develops soft rectangular eyes for Mosaico. A symmetric idle pose opens into exaggerated shapes, staggered accents and elastic rebounds, then returns to the shared green anchor.
 
-![Expression workbench](docs/images/workbench.png)
+![Square Pop: joy, curiosity and tiredness](docs/images/square-motion.gif)
 
-## Files and tools
+**21 performances · 29 semantic entries · 480×480 · 25 fps · 5.08 MiB** for AFM + manifest. Authored entry and return sequences contain 19 frames each.
 
-| Path | Purpose |
+Visual sharing keeps semantic events individually addressable:
+
+| Shared performance | Semantic entries |
 | --- | --- |
-| [docs/product/](docs/product/) | Offline canvas, EAF decoder, and bundled animation data |
-| [output/imagegen/airboat-expression-study-20261120/](output/imagegen/airboat-expression-study-20261120/) | Reference PNGs, native GIFs, refined previews, prompts, and API records |
-| [assets/native/](assets/native/) | Original and trial EAF catalogs |
-| [assets/optimized/](assets/optimized/) | Native layered candidate and source/hash catalog |
-| [mosaico-eaf-480/](mosaico-eaf-480/) | Original nine-expression artwork pack |
-| [scripts/](scripts/) | Catalog generation, image generation, motion processing, and review |
-| [docs/production.en.md](docs/production.en.md) | Format, timing, integration, and reusable workflow |
+| Idle | `idle`, `neutral` |
+| Happy | `happy`, `laughing` |
+| Sad | `sad`, `crying` |
+| Playful | `silly`, `question`, `insert` |
+| Goofy | `funny`, `delicious`, `eat` |
+| Tired | `tried`, `sleepy` |
 
-Rebuild and verify the offline catalog with Python:
+[Play and compare](docs/product/expression-square-review.html) · [Trace the nodes](docs/product/expression-workbench.html?square=funny) · [Integration map](docs/product/expression-square-pop.zh-CN.md) · [Resource pair](assets/square-pop/)
 
-~~~sh
-python scripts/build-expression-workbench.py
-python scripts/build-expression-workbench.py --check
-~~~
+## Implementation 02 · DeskBot / Micro-motion
 
-For image and motion tooling:
+The preceding edition is the DeskBot adaptation baseline. Curved eyes retain the original performances: curious tilts, alternating eye sizes, decaying aftershocks and an exaggerated, effortful tired expression. The full-face artwork fits the circular viewport with attention to its edges, subtitles and listening indicator.
 
-~~~sh
+![Micro-motion in a circular viewport: joy, curiosity and tiredness](docs/images/contour-motion.gif)
+
+**27 performances · 29 compatible semantics · 480×480 master · 25 fps · 1.80 MiB** for AFM + manifest. Entry and return sequences contain 9 frames each. Sleepy and tired events share one Tired performance; the expression menu presents a single Tired item.
+
+`SetEmotion` / `SetStatus` feed the current display adapter. The existing emotion-to-C61 event mapping coordinates the base; animation frames update the face. The original grayscale listening animation blends over the current face through a coverage mask.
+
+[Review the animations](docs/product/expression-contour-review.html#thinking) · [Trace the nodes](docs/product/expression-workbench.html?micro=thinking) · [DeskBot adaptation](docs/device-integration-deskbot.md) · [Resource pair](assets/contour-review/)
+
+## Technical pipeline
+
+```mermaid
+flowchart LR
+    S[Source artwork and motion scores] --> L[Eye / pupil / accent layers]
+    L --> P[AFM1 + manifest]
+    P --> W[Canvas workbench]
+    P --> T[Semantic lookup and playback timeline]
+    T --> C[RGB565 composition]
+    C --> M[Mosaico GSP]
+    C --> D[DeskBot display adapter]
+    E[Response event] --> T
+    E --> B[Voice and body orchestration]
+```
+
+- **Assets:** cropped sprites, 4-bit coverage, RLE encoding and exact mirrored reuse. The manifest carries hashes, drawing rectangles, timing and semantic aliases.
+- **Parameters:** layer rectangles, pupil position, mirror flags, background color and keyframe timing describe each performance; aliases bind interaction semantics to shared clips.
+- **Playback:** shared idle → entry → complete performance → return. Looping and interruption follow the active semantic timeline.
+- **Composition:** background → accents → white eyes → clipped pupils → subtitles and listening overlay.
+- **Review:** the workbench decodes the delivered resources for full-speed, half-speed, frame, mirror and source comparisons.
+
+![Interactive expression workbench](docs/images/expression-workbench.png)
+
+Clone the repository and open `docs/product/expression-workbench.html` locally. Select a semantic node, trace its response path, play or scrub the animation, compare editions and export a replacement draft. The review pages include their playback data for offline use.
+
+## Production and validation
+
+The two skills provide the detailed production commands. Start with the matching source package and keep its AFM and manifest together.
+
+```sh
 python -m pip install -r requirements.txt
-python scripts/review-expression-imagegen.py
-~~~
+python skills/airboat-expression-workflow/scripts/inspect_pack.py --pack-directory assets/square-pop
+python skills/airboat-expression-workflow/scripts/inspect_pack.py --pack-directory assets/contour-review
+python tests/validate_release.py
+```
 
-## Models and production
+[GitHub Actions](https://github.com/404-NOT-FOUND-ERROR/Face_Expression_Parametric_Workbench/actions) runs asset, pixel, transition, overlay and browser checks. [Production records](output/imagegen/) retain artwork, GIFs, prompts and generation parameters; [AFM specification](docs/product/layered-expressions.en.md) describes the encoding and compositor contract.
 
-Static artwork uses **gpt-image-2.5-sunburst** through the official ImageGen CLI. Native GIFs use **gpt-image-2.6-sunburst** through the official Images API. Each API GIF contains 16 frames at 480 × 480. Refined previews retain the generated motion and use local palette cleanup, eye/pupil interpolation, and loop closure.
+## Projects and credits
 
-The generation script accepts a local credential file, proxy URL, and ImageGen CLI path. See the [production workflow](docs/production.en.md). The original catalog records the AirBoat 1.29.0 mapping and its measured partition budget. The transition delivery has a separate integration candidate and validation record.
+[UNION Airship](https://github.com/404-NOT-FOUND-ERROR/ESP-UNION-Airship) · [DeskBot Hardware](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware)
 
-## Transitions
-
-Transitions use one green idle anchor, authored emotion entry/return clips, and a separate loopable performance. See the [transition specification](docs/product/transition-spec.en.md) and local preview studio.
-
-![Happy expression returning to green idle](output/imagegen/airboat-expression-study-20261120/transitions/demos/happy-return.gif)
-
-Continuous responses flow from the visible pose into the next emotion. Preview [listening → thinking → happy](output/imagegen/airboat-expression-study-20261120/transitions/demos/listen-think-happy.gif) and [happy → surprised](output/imagegen/airboat-expression-study-20261120/transitions/demos/happy-surprised.gif). The 29 review EAF candidates include explicit entry/loop/exit ranges.
-
-The AirBoat **1.32.0 integration candidate** is prepared in the companion firmware workspace. Host checks cover all 841 semantic pairs, interruption, cancellation, clock wrap, the original player, and all 1,365 frames in the review EAF set. Desktop/mobile browser checks and the pinned S31 candidate build pass. The application is 11,951,904 B, with 1,614,048 B remaining in its partition; the offline update bundle matches its build images. Mainline integration, native UI checks, S31 heap/frame-time measurements, camera/audio coexistence, and device acceptance remain. Follow the [firmware handoff](docs/device-integration.en.md).
-
-The original listening asset is an opaque 100 × 46 grayscale mask. The local [transparent overlay preview](docs/product/listen-overlay-preview.html) and [integration notes](integrations/listen-overlay/README.en.md) show a bounded RGB565 matte blend that retains the waveform over the expression's current background.
-
-## Source and license
-
-[MIT License](LICENSE). Original EAF assets retain their [upstream MIT notice](assets/native/LICENSE.assets), source revision, and hashes. The workbench and asset study were developed for [ESP Airship based on Mosaico](https://github.com/404-NOT-FOUND-ERROR/ESP-Airship-based-on-Mosaico).
+[MIT License](LICENSE). Original Espressif EAF assets retain their [upstream license](assets/native/LICENSE.assets), source revision and hashes.
