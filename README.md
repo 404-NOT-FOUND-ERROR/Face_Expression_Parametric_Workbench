@@ -21,7 +21,7 @@ This project turns those details into reusable production skills. Each implement
 | Visual approach | Soft rectangles, elastic deformation, bold color | Curved silhouettes, flowing pupils, expressive asymmetry |
 | Artwork | 480×480 full-face master | 480×480 full-face master, fitted to the circular viewport |
 | Implementation | **Square Pop**, the latest edition | **Micro-motion**, the preceding edition |
-| Integration | Response timeline → AFM compositor → GSP | Xiaozhi emotion/status → AFM display adapter → Emote/GFX |
+| Integration | Response timeline → AFM compositor → GSP | Xiaozhi and device events → 360 px DFM1 player → Emote/GFX |
 | Body interaction | Response events coordinate face, voice and airship motion | Existing emotion events retain C61 base actions |
 
 Both editions share a green idle anchor, complete performances and independent timing for eyelids, pupils and accents. Their shape language and resource mappings follow their respective screens and interactions.
@@ -76,9 +76,11 @@ The preceding edition is the DeskBot adaptation baseline. Curved eyes retain the
 
 **27 performances · 29 compatible semantics · 480×480 master · 25 fps · 1.80 MiB** for AFM + manifest. Entry and return sequences contain 9 frames each. Sleepy and tired events share one Tired performance; the expression menu presents a single Tired item.
 
-`SetEmotion` / `SetStatus` feed the current display adapter. The existing emotion-to-C61 event mapping coordinates the base; animation frames update the face. The original grayscale listening animation blends over the current face through a coverage mask.
+`SetEmotion` and `SetStatus` connect Xiaozhi to the display adapter. When the base reconnects, the first valid heartbeat after disconnection requests one complete `insert` performance through `ReplayEmotion`. The original grayscale listening animation blends over the face through a coverage mask. [Device case and acceptance steps](docs/device-integration-deskbot.md#dock-reconnection)
 
 [Review the animations](docs/product/expression-contour-review.html#thinking) · [Trace the nodes](docs/product/expression-workbench.html?micro=thinking) · [DeskBot adaptation](docs/device-integration-deskbot.md) · [Resource pair](assets/contour-review/)
+
+For a new resource delivery, record the actual device trigger, the display path it uses, and how to verify it on the round screen. [DeskBot handoff template](skills/deskbot-expression-workflow/references/device-handoff.md)
 
 ## Technical pipeline
 
@@ -87,12 +89,11 @@ flowchart LR
     S[Source artwork and motion scores] --> L[Eye / pupil / accent layers]
     L --> P[AFM1 + manifest]
     P --> W[Canvas workbench]
-    P --> T[Semantic lookup and playback timeline]
-    T --> C[RGB565 composition]
-    C --> M[Mosaico GSP]
-    C --> D[DeskBot display adapter]
-    E[Response event] --> T
+    P --> M[Mosaico AFM player → GSP]
+    P --> D[DeskBot 360 px DFM1 player → Emote/GFX]
+    E[Mosaico response] --> M
     E --> B[Voice and body orchestration]
+    F[DeskBot emotion, status and dock events] --> D
 ```
 
 - **Assets:** cropped sprites, 4-bit coverage, RLE encoding and exact mirrored reuse. The manifest carries hashes, drawing rectangles, timing and semantic aliases.

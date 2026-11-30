@@ -19,14 +19,31 @@ DeskBot uses the Micro-motion edition that preceded Mosaico's Square Pop. Curved
 | Entry / return | 9 frames each |
 | Combined size | 1,884,289 B |
 | AFM SHA-256 | `f97deb06407f1549c142e81da1455a9380c9649f7fda74eff31ac21ea565aa7e` |
+| Manifest SHA-256 | `1289d30cd40fcdd03ac22bcb9f359fb8187df2e082968a1b783bb43af71b3fde` |
 
 ## Integration
 
-1. **Display:** connect the AFM compositor to DeskBot's active `SetEmotion` / `SetStatus` display path and existing Emote/GFX owner. Fit the full-face master to the circular viewport; retain per-eye pupil clipping and antialiased coverage.
+1. **Display.** Derive the 360×360 DFM1 resource from the 480×480 AFM master. Connect the player to DeskBot's active display path and existing Emote/GFX owner. Retain per-eye pupil clipping and antialiased coverage.
 2. **Timing:** play idle → entry → complete performance → return. Use manifest frame ranges and a monotonic clock; preserve the 6.4-second idle loop and interruption from the visible pose.
 3. **Semantics:** resolve `neutral → idle` and `sleepy → tried`. Sleepy and tired events share the Tired animation, with one Tired entry in the expression menu. Retain Xiaozhi synonym mapping and event priorities.
 4. **Overlay:** blend grayscale `listen.eaf` coverage over the current RGB565 face. Compose subtitles and a single listening indicator above the animation.
-5. **Body:** keep the existing emotion-to-C61 calls at the event entry. Frame rendering and subtitle updates preserve the current playback and body-event generation.
+5. **Body.** Keep the existing emotion-to-C61 calls at the event entry. Frame rendering and subtitle updates preserve the current playback and body-event generation.
+
+## Dock reconnection
+
+The first r8 build exposed two paths to `insert`. The workbench preview played the new artwork. Reconnecting the base still opened the old `insert.eaf` dialog. The fix routes the first valid heartbeat after disconnection to `ReplayEmotion("insert")`. Each reconnection starts one complete performance and returns to idle. An explicit replay lets a second reconnection play the same clip after the first has finished. [Preview the insert animation](product/expression-contour-review.html#insert)
+
+- **Recorded on the device.** The fix was installed. Readback and boot checks passed, and the boot log recorded the base connection event followed by the `insert` request.
+- **Automated coverage.** The production player test completes entry, body and return, then triggers `insert` again. The source test checks that the original offline-to-online condition still controls the request.
+- **Screen check pending.** Leave the main unit on and at idle. Disconnect the base until the device registers it as offline, then reconnect and watch the performance finish. Repeat once and leave the base connected to check that normal heartbeats cause no further playback.
+
+Use the current installed App and resource pair as the starting point for the next delivery. A replacement for an existing binding can use the paired App. Changes to the trigger or display path require a firmware build. [Handoff and rollback checklist](../skills/deskbot-expression-workflow/references/device-handoff.md)
+
+## 底座重连
+
+r8 初版在工作台能选播新「插入」，实际接回底座时仍弹出旧 `insert.eaf`。修复把离线后的首次有效心跳接到 `ReplayEmotion("insert")`，每次重连完整播放一次并回到待机。实机已完成安装回读和启动核对，日志记录了连接事件及播放请求。主机回归已覆盖完整收尾后再次触发，圆屏的两次实际重连仍待观察。
+
+验收时让本体保持开机并回到主页，断开底座至系统识别为离线，再接回。等动画播完并回到待机后重复一次。保持连接，观察普通心跳是否会引起多余重播。[复用交接表](../skills/deskbot-expression-workflow/references/device-handoff.md)
 
 ## Review
 

@@ -21,7 +21,7 @@
 | 造型方向 | 软方轮廓、弹性形变、鲜明色块 | 弧线眼形、连续瞳孔、错拍与大小眼 |
 | 美术母版 | 480×480 完整双眼 | 480×480 完整双眼，适配圆形视窗 |
 | 落地版本 | **Square Pop 方圆怪趣**，最新一版 | **微动作表情**，前一版 |
-| 接入链路 | 回应时间轴 → AFM 合成 → GSP | 小智情绪/状态 → AFM 显示适配 → Emote/GFX |
+| 接入链路 | 回应时间轴 → AFM 合成 → GSP | 小智与设备事件 → 360 px DFM1 播放器 → Emote/GFX |
 | 身体联动 | 回应事件协调表情、语音与飞艇动作 | 保留情绪事件到 C61 底座的动作映射 |
 
 两套实现共用绿色待机锚点、完整表演和眼睑/瞳孔/装饰的独立节拍，分别根据屏幕与交互场景组织造型和资源映射。
@@ -76,9 +76,11 @@ flowchart LR
 
 **27 段表演 · 29 个兼容语义 · 480×480 母版 · 25 fps · 1.80 MiB**，容量为 AFM 与 manifest 合计。进入和回归各 9 帧。困倦、疲惫事件共用「疲惫」表演，表情菜单显示一个「疲惫」。
 
-`SetEmotion` / `SetStatus` 连接当前显示适配层；原有情绪事件协调 C61 底座，动画帧推进只更新画面。旧灰度聆听动画通过覆盖率遮罩叠加在当前表情上。
+`SetEmotion` 和 `SetStatus` 将小智接到显示适配层。底座断开后重新连上时，首次有效心跳通过 `ReplayEmotion` 播放一次完整的「插入」。旧灰度聆听动画通过覆盖率遮罩叠加在当前表情上。[实装案例与验收步骤](docs/device-integration-deskbot.md#底座重连)
 
 [完整动画](docs/product/expression-contour-review.html#thinking) · [节点链路](docs/product/expression-workbench.html?micro=thinking) · [DeskBot 适配说明](docs/device-integration-deskbot.md) · [配对资源](assets/contour-review/)
+
+每次交付表情资源时，写清设备上的真实触发、使用的播放入口和圆屏验收动作。[DeskBot 交接模板](skills/deskbot-expression-workflow/references/device-handoff.md)
 
 ## 技术链路
 
@@ -87,12 +89,11 @@ flowchart LR
     S[源画与动作谱] --> L[眼白 / 瞳孔 / 装饰拆层]
     L --> P[AFM1 + manifest]
     P --> W[Canvas 工作台]
-    P --> T[语义查找与播放时间轴]
-    T --> C[RGB565 合成]
-    C --> M[Mosaico GSP]
-    C --> D[DeskBot 显示适配]
-    E[回应事件] --> T
+    P --> M[Mosaico AFM 播放器 → GSP]
+    P --> D[DeskBot 360 px DFM1 播放器 → Emote/GFX]
+    E[Mosaico 回应事件] --> M
     E --> B[语音与身体编排]
+    F[DeskBot 情绪、状态与底座事件] --> D
 ```
 
 - **资源：** 局部精灵、4-bit 覆盖率、RLE 压缩与精确镜像复用；manifest 记录哈希、绘制矩形、时序和语义别名。

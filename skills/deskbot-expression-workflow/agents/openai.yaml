@@ -1,4 +1,4 @@
 interface:
   display_name: "DeskBot 表情工作流"
-  short_description: "以微动作 AFM 适配 DeskBot 圆屏、小智和身体联动"
-  default_prompt: "请使用 $deskbot-expression-workflow 处理本次 DeskBot 表情任务，保留完整表演和微动作，核对圆屏、小智映射、聆听条与 C61 联动。"
+  short_description: "制作和交付 DeskBot 圆屏表情，核对实际触发、实机播放和回退版本"
+  default_prompt: "请使用 $deskbot-expression-workflow 处理这批 DeskBot 表情，保留完整表演并核对圆屏预览、实际触发路径和交接材料。"

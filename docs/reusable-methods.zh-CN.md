@@ -1,6 +1,6 @@
 # 表情工作流：可复用方法与步骤
 
-更新：2026-11-29。以伙伴愿景和屏幕硬件为起点，分别整理 Mosaico 方圆怪趣与 DeskBot 微动作表情的制作、修补、预览和接入方法。
+更新于 2026-11-30。以伙伴愿景和屏幕硬件为起点，分别整理 Mosaico 方圆怪趣与 DeskBot 微动作表情的制作、修补、预览和接入方法。
 
 ## 给下一位 AI
 
@@ -26,6 +26,7 @@ D:\502 Bad Gateway\Codex Project\ESP AirBoat\expression-library\skills\airboat-e
 | 检查当前到底是哪一版 | 核对配对文件、解码、哈希、别名和大小 | [检查脚本](../skills/airboat-expression-workflow/scripts/inspect_pack.py) |
 | 接入 Mosaico | Square Pop、GSP 合成、语义共享和完整时间轴 | [AirBoat 技能](../skills/airboat-expression-workflow/SKILL.md) |
 | 接入 DeskBot | 微动作 AFM、圆屏构图、小智映射和 C61 联动 | [DeskBot 技能](../skills/deskbot-expression-workflow/SKILL.md) |
+| 交付设备事件表情 | 追踪真实触发、固件入口、显示层、语义与素材，写明何时重播 | [DeskBot 交接表](../skills/deskbot-expression-workflow/references/device-handoff.md) |
 | 查哪些已成功、证据在哪 | 精选案例、范围和记录索引 | [成功案例](../skills/airboat-expression-workflow/references/case-index.md) |
 
 ## 一次修补怎么做
