@@ -31,7 +31,7 @@
 | 技能 | 制作重点 |
 | --- | --- |
 | [AirBoat / Mosaico 表情工作流](skills/airboat-expression-workflow/SKILL.md) | Square Pop 美术、480 px AFM 打包、语义共享、GSP 合成与设备验收 |
-| [DeskBot 表情工作流](skills/deskbot-expression-workflow/SKILL.md) | 微动作表情、圆屏构图、小智语义、AFM/EAF 显示适配与 C61 联动 |
+| [DeskBot 表情工作流](skills/deskbot-expression-workflow/SKILL.md) | 圆屏微动作、小智与 C61 联动、配套预览与安装、实机转场复测 |
 
 技能覆盖源稿选择、动作修补、资源生成、动态评审和固件接入。共通方法包括同帧对照、逐眼瞳孔裁切、精确素材复用与透明聆听条合成。
 

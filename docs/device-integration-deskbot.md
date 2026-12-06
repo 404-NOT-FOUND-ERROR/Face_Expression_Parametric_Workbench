@@ -45,6 +45,10 @@ r8 初版在工作台能选播新「插入」，实际接回底座时仍弹出�
 
 验收时让本体保持开机并回到主页，断开底座至系统识别为离线，再接回。等动画播完并回到待机后重复一次。保持连接，观察普通心跳是否会引起多余重播。[复用交接表](../skills/deskbot-expression-workflow/references/device-handoff.md)
 
+## DeskBot playback and packaging
+
+DeskBot and its 360 preview share a 360 ms RGB transition. A background task renders each pose into a complete frame, and the display sends changed regions from that frame. Two controlled runs with the r8 assets averaged 61.23 and 64.80 ms between complete display updates. The owner reported smoother transitions. Full AFM packs and individual edits share the workbench preview, installation, and rollback flow. [Build and handoff](../skills/deskbot-expression-workflow/references/device-handoff.md) · [Rendering checks](../skills/deskbot-expression-workflow/references/rendering-performance.md)
+
 ## Review
 
 Start with [Thinking](product/expression-contour-review.html#thinking), [Curious](product/expression-contour-review.html#question), [Goofy](product/expression-contour-review.html#funny) and [Tired](product/expression-contour-review.html#tried). Review full-speed and half-speed playback, circular edges, continuous emotion changes, voice/subtitle alignment, touch, sleep recovery and C61 coordination.
