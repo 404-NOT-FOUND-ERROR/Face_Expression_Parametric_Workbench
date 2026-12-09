@@ -82,6 +82,8 @@ The preceding edition is the DeskBot adaptation baseline. Curved eyes retain the
 
 For a new resource delivery, record the actual device trigger, the display path it uses, and how to verify it on the round screen. [DeskBot handoff template](skills/deskbot-expression-workflow/references/device-handoff.md)
 
+Explore touch-driven gaze and interruptible expression transitions in the companion [Real-time ESP Reaction Workspace](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace).
+
 ## Technical pipeline
 
 ```mermaid

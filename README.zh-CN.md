@@ -82,6 +82,8 @@ flowchart LR
 
 每次交付表情资源时，写清设备上的真实触发、使用的播放入口和圆屏验收动作。[DeskBot 交接模板](skills/deskbot-expression-workflow/references/device-handoff.md)
 
+触摸追视和可打断的表情转场见配套的[实时 ESP 反应工作台](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace)。
+
 ## 技术链路
 
 ```mermaid
