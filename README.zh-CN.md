@@ -31,7 +31,7 @@
 | 技能 | 制作重点 |
 | --- | --- |
 | [AirBoat / Mosaico 表情工作流](skills/airboat-expression-workflow/SKILL.md) | Square Pop 美术、480 px AFM 打包、语义共享、GSP 合成与设备验收 |
-| [DeskBot 表情工作流](skills/deskbot-expression-workflow/SKILL.md) | 圆屏微动作、小智与 C61 联动、配套预览与安装、实机转场复测 |
+| [DeskBot 表情工作流](skills/deskbot-expression-workflow/SKILL.md) | 全实时绘制与分层播放、双语预览、圆屏时序与主线交接 |
 
 技能覆盖源稿选择、动作修补、资源生成、动态评审和固件接入。共通方法包括同帧对照、逐眼瞳孔裁切、精确素材复用与透明聆听条合成。
 
@@ -83,6 +83,16 @@ flowchart LR
 每次交付表情资源时，写清设备上的真实触发、使用的播放入口和圆屏验收动作。[DeskBot 交接模板](skills/deskbot-expression-workflow/references/device-handoff.md)
 
 触摸追视和可打断的表情转场见配套的[实时 ESP 反应工作台](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace)。
+
+## DeskBot 全实时渲染
+
+DeskBot 当前运行链路在分层表情之外加入了程序绘制。固件姿态表驱动 360 × 360 圆屏上的眼形、瞳孔、底色和装饰。待机和聆听时，眼睛能跟随触摸。聆听时也会响应稳定的声源方向。切换表情时从当前姿态接续，运行时在 PSRAM 绘制每一帧，再交给 GFX 更新变化区域。
+
+![DeskBot 从设备事件、PSRAM 与 GFX 到圆屏的全实时渲染链路](docs/images/deskbot-live-rendering-zh.svg)
+
+双语工作台会导出带源码哈希的固件姿态表。可以将全实时姿态与分层版本并排比较，支持原速播放、拖帧、镜像和快切。
+
+12 月 17 日主线安装通过 App 回读、开机身份、五步圆屏检查和 12 次表情派发。用户确认表情交互正常，也反馈语音偶有卡顿。DeskBot Skill 收录了同源预览、按帧定位和主线交接步骤。[DeskBot 全实时流程](skills/deskbot-expression-workflow/references/procedural-realtime.md) · [渲染诊断](skills/deskbot-expression-workflow/references/rendering-performance.md) · [实机记录](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md#主线安装与实机反馈)
 
 ## 技术链路
 

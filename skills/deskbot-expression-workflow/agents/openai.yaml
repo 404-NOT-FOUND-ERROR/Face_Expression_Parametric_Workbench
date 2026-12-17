@@ -1,4 +1,4 @@
 interface:
   display_name: "DeskBot 表情工作流"
-  short_description: "制作和交付 DeskBot 圆屏表情，核对实际触发、实机播放和回退版本"
-  default_prompt: "请使用 $deskbot-expression-workflow 处理这批 DeskBot 表情，保留完整表演并核对圆屏预览、实际触发路径和交接材料。"
+  short_description: "制作 DeskBot 圆屏实时表情与分层素材，核对语音和实机播放"
+  default_prompt: "请使用 $deskbot-expression-workflow 处理本次 DeskBot 表情，按当前绘制模式核对圆屏预览、实机播放和语音。"

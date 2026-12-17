@@ -31,7 +31,7 @@ Both editions share a green idle anchor, complete performances and independent t
 | Skill | Production focus |
 | --- | --- |
 | [AirBoat / Mosaico expression workflow](skills/airboat-expression-workflow/SKILL.md) | Square Pop artwork, 480 px AFM packaging, semantic sharing, GSP composition and device review |
-| [DeskBot expression workflow](skills/deskbot-expression-workflow/SKILL.md) | Circular micro-motion, Xiaozhi and C61 events, paired preview and installation, on-device transition checks |
+| [DeskBot expression workflow](skills/deskbot-expression-workflow/SKILL.md) | Live geometry and layered playback, bilingual preview, round-screen timing and mainline handoff |
 
 Each skill covers source selection, motion repair, package generation, interactive review and integration. Shared methods include frame-aligned comparisons, pupil clipping, exact sprite reuse and transparent listening overlays.
 
@@ -83,6 +83,16 @@ The preceding edition is the DeskBot adaptation baseline. Curved eyes retain the
 For a new resource delivery, record the actual device trigger, the display path it uses, and how to verify it on the round screen. [DeskBot handoff template](skills/deskbot-expression-workflow/references/device-handoff.md)
 
 Explore touch-driven gaze and interruptible expression transitions in the companion [Real-time ESP Reaction Workspace](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace).
+
+## DeskBot live rendering
+
+The DeskBot runtime now includes procedural drawing alongside the layered expression editions. Its firmware motion table drives the eye shapes, pupils, colors and accents on the 360 × 360 screen. Touch guides gaze in idle and listening. Stable sound direction can guide gaze during listening. A new expression starts from the current pose, and the runtime draws each frame into PSRAM before handing changed regions to GFX.
+
+![DeskBot live expression rendering path from device events through PSRAM and GFX to the round screen](docs/images/deskbot-live-rendering-en.svg)
+
+The bilingual browser workbench exports the firmware motion table with its source hash. It compares the live pose sequence with the layered reference and supports full-speed playback, scrubbing, mirroring and quick cuts.
+
+The 17 December mainline install passed App readback, startup identity, five screen checks and 12 expression requests. The owner confirmed normal expression interaction and reported occasional speech stutter. The DeskBot skill covers source-matched preview, frame-indexed diagnosis and mainline handoff. [DeskBot live workflow](skills/deskbot-expression-workflow/references/procedural-realtime.md) · [Rendering diagnostics](skills/deskbot-expression-workflow/references/rendering-performance.md) · [Device record](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md)
 
 ## Technical pipeline
 
