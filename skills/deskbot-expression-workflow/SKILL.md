@@ -1,12 +1,13 @@
 ---
 name: deskbot-expression-workflow
-description: 制作和交付 DeskBot 360 圆屏表情。适用于全实时姿态、DFM1 素材、双语预览、帧间隔诊断和固件主线交接。
+description: 根据一条风格提示词制作 DeskBot 360 圆屏的完整表情套件。适用于实时姿态、DFM1 分层素材、中英动态对照及验收后的固件接入。
 ---
 
 # DeskBot 表情工作流
 
 从活跃固件检出的 `docs/baseline-status.md` 与安装回执确认 App、资源、表情触发和当前绘制入口。
 
+- 一次生成整套新风格时，先按[风格制作与预览确认](references/style-from-prompt.md)交付完整候选。
 - 全实时绘制按[姿态与固件流程](references/procedural-realtime.md)编辑动作源、导出同源预览、验证表情生命周期。
 - 分层 DFM1 按[素材交接流程](references/device-handoff.md)派生 360 × 360 圆屏资源，核对角色图配对、安装和回退。
 - 切换掉帧、灰底或卡屏时按[圆屏诊断](references/rendering-performance.md)对齐帧就绪、GFX 接管、首块提交和 LCD 末块完成。

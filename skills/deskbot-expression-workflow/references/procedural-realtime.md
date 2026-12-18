@@ -4,7 +4,7 @@ DeskBot 在 ST77916 360 × 360 圆屏上由姿态表绘制眼形、瞳孔、底�
 
 ## 从固件到双语预览
 
-1. 从活跃检出的 `docs/baseline-status.md` 和 `docs/project-mainline.md` 锁定要交付的构建。动作源是 `assets/procedural-face/motion.json`。编辑后运行 `python scripts/build-procedural-face.py`，同步供主机检查的 `firmware/body/main/boards/esp_vocat/studio_procedural_motion.h`。
+1. 从活跃检出的 `docs/baseline-status.md` 和 `docs/project-mainline.md` 锁定要交付的构建。动作源由 `assets/procedural-face/motion.json` 与 `scripts/build-procedural-face.py` 共同提供。生成器会补入表演和别名，整套换风格时按最终编译清单核对每段。编辑后运行 `python scripts/build-procedural-face.py`，同步供主机检查的 `firmware/body/main/boards/esp_vocat/studio_procedural_motion.h`。
 2. 用 N32R16 构建报告中的 `procedural_face_generation.output` 确认目标构建实际生成的头文件和 SHA-256。主机测试用的源码目录头文件也可用于编辑期间预览，发布预览从目标构建导出。
 3. 在 [实时 ESP 反应工作台](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace) 运行下列命令。将浏览器资产的 `sourceSha256`、表演数量、姿态数量和别名数量与该构建报告对齐。
 
@@ -23,6 +23,7 @@ python scripts/serve.py
 ```powershell
 python scripts/dev-module.py realtime-face check
 python scripts/dev-module.py display-menu check
+python scripts/dev-module.py xiaozhi-voice check
 python scripts/idf-build.py doctor
 python scripts/idf-build.py build --profile body-n32r16 --wifi-profile "<本机已配对的配置目录>" --procedural-face --display-lab --frame-deadline
 ```
