@@ -31,7 +31,7 @@ Both editions share a green idle anchor, complete performances and independent t
 | Skill | Production focus |
 | --- | --- |
 | [AirBoat / Mosaico expression workflow](skills/airboat-expression-workflow/SKILL.md) | Square Pop artwork, 480 px AFM packaging, semantic sharing, GSP composition and device review |
-| [DeskBot expression workflow](skills/deskbot-expression-workflow/SKILL.md) | Live geometry and layered playback, bilingual preview, round-screen timing and mainline handoff |
+| [DeskBot expression workflow](skills/deskbot-expression-workflow/SKILL.md) | Prompt-to-suite creation, live and layered rendering, bilingual review, round-screen validation and firmware handoff |
 
 Each skill covers source selection, motion repair, package generation, interactive review and integration. Shared methods include frame-aligned comparisons, pupil clipping, exact sprite reuse and transparent listening overlays.
 
