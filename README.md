@@ -86,13 +86,17 @@ Explore touch-driven gaze and interruptible expression transitions in the compan
 
 ## DeskBot live rendering
 
-The DeskBot runtime now includes procedural drawing alongside the layered expression editions. Its firmware motion table drives the eye shapes, pupils, colors and accents on the 360 × 360 screen. Touch guides gaze in idle and listening. Stable sound direction can guide gaze during listening. A new expression starts from the current pose, and the runtime draws each frame into PSRAM before handing changed regions to GFX.
+One prompt, two ways to play a prank. Crimson Night releases a bat, then ducks when it doubles back. Dust Trail fumbles his cigar toss and catches it with his moustache.
 
-![DeskBot live expression rendering path from device events through PSRAM and GFX to the round screen](docs/images/deskbot-live-rendering-en.svg)
+[![Two DeskBot characters performing the same cues](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/duet-en.gif)](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace)
 
-The bilingual browser workbench exports the firmware motion table with its source hash. It compares the live pose sequence with the layered reference and supports full-speed playback, scrubbing, mirroring and quick cuts.
+[Download the bilingual demo](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/characters.html) · [Compare all 27 acts](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/artifacts/round-face-v2/character-sheet.png) · [Device measurements](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/characters.md)
 
-The 17 December mainline install passed App readback, startup identity, five screen checks and 12 expression requests. The owner confirmed normal expression interaction and reported occasional speech stutter. The DeskBot skill covers source-matched preview, frame-indexed diagnosis and mainline handoff. [DeskBot live workflow](skills/deskbot-expression-workflow/references/procedural-realtime.md) · [Rendering diagnostics](skills/deskbot-expression-workflow/references/rendering-performance.md) · [Device record](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md)
+The [DeskBot design skill](skills/deskbot-expression-workflow/SKILL.md) starts with a character trait and a small gesture that gives it away. Plan each reaction, then try the same speech rhythm on both faces. Watch the upper lip, mouth corners and whiskers move in sequence. The [firmware skill](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/tree/main/.agents/skills/deskbot-firmware-face) covers partial updates, voice and round-screen checks.
+
+![DeskBot live drawing and screen updates](docs/images/deskbot-live-rendering-en.svg)
+
+[Acting and speech](skills/deskbot-expression-workflow/references/procedural-realtime.md) · [Round-screen review](skills/deskbot-expression-workflow/references/rendering-performance.md) · [Earlier device trials](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md)
 
 ## Technical pipeline
 

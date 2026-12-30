@@ -86,13 +86,17 @@ flowchart LR
 
 ## DeskBot 全实时渲染
 
-DeskBot 当前运行链路在分层表情之外加入了程序绘制。固件姿态表驱动 360 × 360 圆屏上的眼形、瞳孔、底色和装饰。待机和聆听时，眼睛能跟随触摸。聆听时也会响应稳定的声源方向。切换表情时从当前姿态接续，运行时在 PSRAM 绘制每一帧，再交给 GFX 更新变化区域。
+同一个「搞怪」，可以演成两个故事。绯夜放出一只蝙蝠，蝙蝠掉头回来，先吓到了他。流金沙丘想抛接雪茄耍帅，差点失手，最后靠胡子救场。
 
-![DeskBot 从设备事件、PSRAM 与 GFX 到圆屏的全实时渲染链路](docs/images/deskbot-live-rendering-zh.svg)
+[![绯夜和流金沙丘在圆屏上演绎相同情绪](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/duet.gif)](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/README.zh-CN.md)
 
-双语工作台会导出带源码哈希的固件姿态表。可以将全实时姿态与分层版本并排比较，支持原速播放、拖帧、镜像和快切。
+[下载离线双语工作台](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/characters.html) · [27 组定格对照](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/artifacts/round-face-v2/character-sheet.png) · [实机测量](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/characters.md)
 
-12 月 17 日主线安装通过 App 回读、开机身份、五步圆屏检查和 12 次表情派发。用户确认表情交互正常，也反馈语音偶有卡顿。DeskBot Skill 收录了同源预览、按帧定位和主线交接步骤。[DeskBot 全实时流程](skills/deskbot-expression-workflow/references/procedural-realtime.md) · [渲染诊断](skills/deskbot-expression-workflow/references/rendering-performance.md) · [实机记录](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md#主线安装与实机反馈)
+[DeskBot 创作技能](skills/deskbot-expression-workflow/SKILL.md)从一句设定开始。先挑出能泄露角色情绪的小动作，再为每个表情安排节拍。让两位角色说同一句话，检查上唇、嘴角和胡梢的先后关系。预览确认后，用[固件技能](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/tree/main/.agents/skills/deskbot-firmware-face)核对局部刷新、语音和圆屏表现。
+
+![DeskBot 的实时绘制和局部刷新](docs/images/deskbot-live-rendering-zh.svg)
+
+[角色表演与说话](skills/deskbot-expression-workflow/references/procedural-realtime.md) · [小圆屏验收](skills/deskbot-expression-workflow/references/rendering-performance.md) · [早期实机记录](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md)
 
 ## 技术链路
 
